@@ -1,0 +1,6 @@
+-- ATIVAR KYBOT --
+
+1 - Abrir terminal do VsCode;
+2 - Colar o comando: python kybot.py ;
+3 - O bot só vai funcionar enquanto o terminal estiver aberto, caso esteja fechado não irá funcionar;
+4 - Quando não usar mais o bot apertar 'ctrl + c' no terminal e depois pode fechar;

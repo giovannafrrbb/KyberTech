@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyber Tech</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- CHAT BOT -->
+
+    <!-- Botão para abrir o chat -->
+    <div id="chat-trigger">
+        <img class="logo_bot" src="img/logo.png" alt="">
+    </div>
+
+    <div id="chat-window">
+
+        <div class="chat-header">
+            <span class="nomeBot">KyBot</span>
+            <span class="close-chat" id="close-chat"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+
+        <div id="chat-messages">
+            <div class="message kybot-message">Olá! Como posso te ajudar.</div>
+        </div>
+
+
+        <div id="typing-indicator" class="typing">KyBot está pensando...</div>
+
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="Digite sua mensagem...">
+            <button id="send-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-send-horizontal-icon lucide-send-horizontal">
+                    <path
+                        d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z" />
+                    <path d="M6 12h16" />
+                </svg>
+            </button>
+        </div>
+
+
+    </div>
+
+    <!-- TELA DE CADASTRO -->
+
+    <div id="cadastroTela">
+        <form onsubmit="event.preventDefault();">
+            <div class="cadastroBox">
+
+                <div style="text-align: right; margin-top: -20px; cursor: pointer; font-size: 25px;"
+                    onclick="document.getElementById('cadastroTela').style.display='none'">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+
+                <h1 id="tituloModal">Login</h1>
+
+                <div id="boxNome">
+                    <div class="input-box">
+                    <label>Nome:</label>
+                    <input id="cadNome" class="inputNome" type="text" placeholder="Seu nome">
+                </div>
+                </div>
+
+                <div class="input-box">
+                    <label>Email:</label>
+                    <input id="cadEmail" type="email" placeholder="seu@email.com">
+                </div>
+
+                <div class="input-box">
+                    <label>Senha:</label>
+                    <input id="cadSenha" type="password" placeholder="********">
+                </div>
+
+                <button class="botaoCadastro" id="btnLogar" onclick="logar()">Entrar</button>
+                <button class="botaoCadastro" id="btnCadastrar" onclick="cadastrar()" style="display: none; background: #992bff;">Cadastrar Conta</button>
+
+                <p id="textoAlternar" onclick="alternarTelaLoginCadastro()">
+Não tem uma conta?<span class="cadastroTxt">Cadastre-se aqui</span></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- HEADER  -->
+    <header>
+        <div class="contMenuLogo">
+            <div class="menuIcon" onclick="abrirMenu()"><i class="fa-solid fa-bars"></i></div>
+            <div class="logo">
+                <!-- <a href="#Home">
+                    <img class='logoIcon' src="./img/logo.png">
+                </a>
+                <span class="logoText">kyber tech</span> -->
+            <a href="index.html"><img class="logoTech" src="img/kyber_tech_logo.png" alt=""></a>
+            </div>
+        </div>
+
+
+        <div class="busca">
+            <input id="pesquisa" placeholder="Buscar produto">
+            <button class="iconeBusca" onclick="buscar()"><i class="fa-brands fa-sistrix"></i></button>
+        </div>
+
+        <div class="iconsBox">
+
+            <div class="cartIcon" onclick="abrirCarrinho()">
+                <span id="cartCount" class="cartCount"></span>
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <div class="userLogin" onclick="abrirLogin()">
+                <i class="fa-regular fa-user"></i>
+                <span id="nomeExibido">Olá, Entre ou Cadastre-se.</span>
+                <i class="fa-solid fa-right-from-bracket" id="btnSair" onclick="event.stopPropagation(); deslogar()" style="display: none; color: #e74c3c; margin-left: 10px; cursor: pointer;" title="Sair da Conta"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- CARRINHO -->
+
+    <div class="carrinho" id="carrinho">
+        <button id="fecharCarrinho" onclick="fecharCarrinho()"><i class="fa-solid fa-xmark"></i></button>
+
+        <h2>Carrinho</h2>
+
+        <div id="itensCarrinho"></div>
+
+        <p id="total"></p>
+
+        <button class="finalizarCompra" onclick="abrirCheckout()">Finalizar Compra</button>
+
+        <hr>
+
+        <div class="checkout" id="checkout">
+
+            <h3>Finalizar Pedido</h3>
+
+            <label>Nome:</label>
+            <input id="nomeCliente">
+
+            <label>Endereço:</label>
+            <input id="enderecoCliente">
+
+            <label>Pagamento:</label>
+
+            <select id="pagamento">
+                <option>Cartão de Crédito</option>
+                <option>Cartão de Débito</option>
+                <option>Pix</option>
+                <option>Boleto</option>
+            </select>
+
+            <button class="confirmarPedido" onclick="finalizarCompra()">Confirmar Pedido</button>
+
+        </div>
+
+    </div>
+
+    <!-- MENU  -->
+
+    <div class="menu" id="menu">
+        <button onclick="document.getElementById('menu').classList.remove('ativo')" id="fecharMenu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h3>Menu</h3>
+
+        <a onclick="abrirPagina('home')"><i class="fa-solid fa-house"></i> Home</a>
+        <a onclick="abrirPagina('produtos')"><i class="fa-solid fa-box"></i> Produtos</a>
+        <a onclick="abrirPagina('ofertas')"><i class="fa-solid fa-percent"></i> Ofertas</a>
+        <a onclick="abrirPagina('historico')"><i class="fa-solid fa-file-invoice-dollar"></i> Histórico de Compras</a>
+        <a onclick="abrirPagina('contato')"><i class="fa-solid fa-address-book"></i> Contato</a>
+
+        <div class="vendedor-btn" style="display: none; margin-top: 20px; border-top: 1px solid #1F242F; padding-top: 15px;">
+            <a onclick="toggleSubMenu()" style="background: linear-gradient(90deg, rgba(153, 43, 255, 0.2), rgba(2, 243, 253, 0.2)); display: flex; justify-content: space-between; align-items: center;">
+                <span><i class="fa-solid fa-user-shield" style="color: #02f3fd;"></i> Painel Admin</span>
+                <i class="fa-solid fa-chevron-down" id="seta-vendedor" style="transition: 0.3s; font-size: 14px;"></i>
+            </a>
+
+            <div id="sub-menu-vendedor" style="display: none; padding-left: 15px;">
+                <a onclick="abrirPagina('estoque')" style="font-size: 16px; background: transparent; box-shadow: none;"><i class="fa-solid fa-boxes-stacked"></i> Estoque</a>
+                <a onclick="abrirPagina('pedidos')" style="font-size: 16px; background: transparent; box-shadow: none;"><i class="fa-solid fa-receipt"></i> Pedidos</a>
+                <a onclick="abrirPagina('clientes')" style="font-size: 16px; background: transparent; box-shadow: none;"><i class="fa-solid fa-users-gear"></i> Clientes</a>
+            </div>
+        </div>
+        </div>
+
+    <!-- CARROSSEL -->
+
+    <div class="carrossel">
+
+        <button class="btnCarrossel prev" onclick="mudarSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+
+        <div class="slides" id="slides">
+            <div class="slide"><img src="./img/carrossel1.png"></div>
+            <div class="slide"><img src="./img/carrossel2.png"></div>
+            <div class="slide"><img src="./img/carrossel3.png"></div>
+            <div class="slide"><img src="./img/carrossel4.png"></div>
+            <div class="slide"><img src="./img/carrossel5.png"></div>
+            <div class="slide"><img src="./img/carrossel6.png"></div>
+            <div class="slide"><img src="./img/carrossel7.png"></div>
+        </div>
+
+        <button class="btnCarrossel next" onclick="mudarSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+
+    </div>
+
+    <!-- NOTIFICAÇÕES -->
+
+    <div class="notificacoes"></div>
+
+    <!-- PRODUTOS -->
+
+    <div class="pagina" id="produtos">
+
+        <h4>Categorias</h4>
+
+        <div class="categorias">
+            <button class="cat" onclick="mostrarCategoria('headset')">Headsets</button>
+            <button class="cat" onclick="mostrarCategoria('teclado')">Teclados</button>
+            <button class="cat" onclick="mostrarCategoria('mouse')">Mouse</button>
+            <button class="cat" onclick="mostrarCategoria('hardware')">Peças de PC</button>
+            <button class="cat" onclick="mostrarCategoria('Variados')">Variados</button>
+        </div>
+
+        <div class="produtos" id="listaProdutos"></div>
+
+    </div>
+
+    <!-- PRODUTOS EM DESTAQUE  -->
+
+    <div class="pagina ativa" id="home">
+
+        <h2>PRODUTO EM DESTAQUE</h2>
+        <div class="produtos" id="homeProdutos"></div>
+
+    </div>
+
+    <div class="pagina"></div>
+
+    <!-- OFERTAS -->
+
+    <div class="pagina" id="ofertas">
+
+        <h4>Produtos em Oferta</h4>
+
+        <div class="oferta">
+
+            <div class="boxOferta">
+                <!-- <img src="./img/mouse1.png">
+                <div>
+                    <h5>Mouse Gamer Logitech</h5>
+                    <p class="precoGrande">R$ 89,90</p>
+                </div> -->
+                <p class="precoGrande">Nenhuma oferta disponível atualmente!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HISTORICO -->
+
+    <div class="pagina" id="historico">
+
+        <h4>Histórico de Compras</h4>
+        <div id="listaHistorico"></div>
+
+    </div>
+
+    <!-- ESTOQUE -->
+
+    <div class="pagina" id="estoque">
+        <div class="estoque-header">
+            <h2 class="titulo-dashboard">Visão Geral do Estoque</h2>
+            <div class="estoque-acoes">
+                <button class="btn-neon" onclick="abrirPagina('cadastro-produto')"><i class="fa-solid fa-plus"></i> Adicionar Produto</button>
+                <button class="btn-outline"><i class="fa-solid fa-download"></i> Exportar Dados</button>
+            </div>
+        </div>
+
+        <div class="estoque-grid-cards">
+            <div class="card-dashboard">
+                <h3><i class="fa-solid fa-triangle-exclamation" style="color: #ff3838;"></i> Baixo Estoque</h3>
+                <div class="status-total">3 Itens</div>
+                <p>Produtos que precisam de reposição urgente.</p>
+            </div>
+            <div class="card-dashboard">
+                <h3><i class="fa-solid fa-clock" style="color: #02f3fd;"></i> Reposição Pendente</h3>
+                <div class="status-total">2 Pedidos</div>
+                <p>Aguardando chegada do fornecedor.</p>
+            </div>
+            <div class="card-dashboard card-kybot">
+                <h3><i class="fa-solid fa-brain" style="color: #992bff;"></i> Insights do Kybot</h3>
+                <p>"O *Mouse Kyber M5 Pro* teve um aumento de 40% na procura nesta semana. Recomenda-se reforçar o estoque."</p>
+            </div>
+        </div>
+
+        <div class="tabela-container">
+            <h3>Tabela de Inventário de Produtos</h3>
+            <table class="tabela-estoque">
+                <thead>
+                    <tr>
+                        <th>Imagem</th>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Qtd. Atual</th>
+                        <th>Preço</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaEstoque">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CADASTRO DE PRODUTO -->
+
+    <div class="pagina" id="cadastro-produto">
+        <div class="estoque-header">
+            <h2 class="titulo-dashboard">Inserir Novo Item no Inventário</h2>
+            <div class="estoque-acoes">
+                <button class="btn-outline" onclick="abrirPagina('estoque')">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar ao Estoque
+                </button>
+            </div>
+        </div>
+
+        <div class="tabela-container">
+            <form id="formCadastroProduto" onsubmit="event.preventDefault(); salvarNovoProduto();">
+                <div class="form-kyber-grid">
+
+                    <div class="input-box-kyber">
+                        <label for="prodNome"><i class="fa-solid fa-tag"></i> Nome do Produto</label>
+                        <input type="text" id="prodNome" placeholder="Ex: Mouse Gamer Kyber M5 Pro" required>
+                    </div>
+
+                    <div class="input-box-kyber">
+                        <label for="prodCategoria"><i class="fa-solid fa-layer-group"></i> Categoria</label>
+                        <select id="prodCategoria" required>
+                            <option value="" disabled selected>Selecione a categoria...</option>
+                            <option value="headset">Headsets</option>
+                            <option value="teclado">Teclados</option>
+                            <option value="hardware">Peças de PC</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box-kyber">
+                        <label for="prodPreco"><i class="fa-solid fa-coins"></i> Preço de Venda (R$)</label>
+                        <input type="number" id="prodPreco" step="0.01" placeholder="0,00" required>
+                    </div>
+
+                    <div class="input-box-kyber">
+                        <label for="prodQtd"><i class="fa-solid fa-boxes-stacked"></i> Quantidade Inicial</label>
+                        <input type="number" id="prodQtd" placeholder="Ex: 50" required>
+                    </div>
+
+                    <div class="input-box-kyber full-width-kyber">
+                        <label for="prodImagem"><i class="fa-solid fa-image"></i> URL da Imagem do Produto</label>
+                        <input type="url" id="prodImagem" placeholder="https://exemplo.com/imagem.png" required>
+                    </div>
+
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: flex-end;">
+                    <button type="button" class="btn-outline" onclick="document.getElementById('formCadastroProduto').reset()">
+                        <i class="fa-solid fa-trash-can"></i> Limpar Campos
+                    </button>
+                    <button type="submit" class="btn-neon">
+                        <i class="fa-solid fa-floppy-disk"></i> Inicializar Produto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PEDIDOS -->
+
+    <div class="pagina" id="pedidos">
+        <div class="estoque-header">
+            <h2 class="titulo-dashboard">Painel de Pedidos</h2>
+            <div class="estoque-acoes">
+                <button class="btn-outline" onclick="exportarPedidos()"><i class="fa-solid fa-file-export"></i> Exportar Log</button>
+            </div>
+        </div>
+
+        <div class="estoque-grid-cards">
+            <div class="card-dashboard">
+                <h3><i class="fa-solid fa-circle-dot" style="color: #f1c40f;"></i> Pendentes</h3>
+                <div class="status-total" id="qtdPedidosPendentes">0 un</div>
+                <p>Aguardando processamento ou envio.</p>
+            </div>
+            <div class="card-dashboard">
+                <h3><i class="fa-solid fa-truck-fast" style="color: #02f3fd;"></i> Faturamento Total</h3>
+                <div class="status-total" id="totalFaturadoPedidos">R$ 0,00</div>
+                <p>Soma de todos os pedidos realizados.</p>
+            </div>
+            <div class="card-dashboard card-kybot">
+                <h3><i class="fa-solid fa-satellite-dish" style="color: #992bff;"></i> Status de Conexão</h3>
+                <p>Monitor de fluxo neural ativado. Todos os terminais de pagamento integrados via API Kyber Tech.</p>
+            </div>
+        </div>
+
+        <div class="tabela-container">
+            <h3>Log de Operações / Pedidos Recentes</h3>
+            <table class="tabela-estoque">
+                <thead>
+                    <tr>
+                        <th>ID / Data</th>
+                        <th>Cliente</th>
+                        <th>Itens Comprados</th>
+                        <th>Valor Total</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaPedidosPainel">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="pagina" id="clientes">
+        <div class="estoque-header">
+            <h2 class="titulo-dashboard">Banco de Dados de Clientes</h2>
+            <div class="estoque-acoes" style="display: flex; gap: 15px; align-items: center;">
+
+                <div class="busca-clientes-box" style="position: relative; display: flex; align-items: center;">
+                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; color: #02f3fd;"></i>
+                    <input type="text" id="buscaClienteInput" oninput="carregarPainelClientes()" placeholder="Consultar operador por nome ou e-mail..."
+                        style="padding: 8px 12px 8px 35px; width: 280px; background: #131722; border: 1px solid #1F242F; border-radius: 6px; color: #fff; font-size: 14px; outline: none;">
+                </div>
+
+                <button class="btn-outline" onclick="exportarClientes()"><i class="fa-solid fa-download"></i> Exportar Leads</button>
+            </div>
+        </div>
+
+        <div class="estoque-grid-cards">
+            <div class="card-dashboard">
+                <h3><i class="fa-solid fa-users" style="color: #02f3fd;"></i> Usuários Ativos</h3>
+                <div class="status-total" id="qtdClientesAtivos">0</div>
+                <p>Operadores cadastrados na rede Kyber Tech.</p>
+            </div>
+            <div class="card-dashboard">
+                <h3><i class="fa-solid fa-crown" style="color: #f1c40f;"></i> Clientes VIP</h3>
+                <div class="status-total" id="qtdClientesVIP">0</div>
+                <p>Compradores recorrentes com alto índice de engajamento.</p>
+            </div>
+            <div class="card-dashboard card-kybot">
+                <h3><i class="fa-solid fa-shield-halved" style="color: #992bff;"></i> Proteção de Dados</h3>
+                <p>Banco de dados criptografado. Em conformidade com protocolos de segurança neural e LGPD.</p>
+            </div>
+        </div>
+
+        <div class="tabela-container">
+            <h3 style="margin-bottom: 15px;">Lista de Operadores Cadastrados</h3>
+            <table class="tabela-estoque">
+                <thead>
+                    <tr>
+                        <th>Nome / Registro</th>
+                        <th>E-mail</th>
+                        <th>Total Investido</th>
+                        <th>Pedidos</th>
+                        <th>Nível de Acesso</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaClientesPainel">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CONTATO -->
+
+    <div class="pagina" id="contato">
+
+        <h4>Contato</h4>
+        <div class="contato">
+
+            <div class="contatoCard">
+                <h3><b>SUPORTE POR VOZ</b></h3>
+                <p>(19) 99999-9999</p>
+            </div>
+
+            <div class="contatoCard">
+                <h3><b>E-MAIL</b></h3>
+                <p>contato@kybertech.com</p>
+            </div>
+
+            <div class="contatoCard">
+                <h3><b>BASE OPERACIONAL</b></h3>
+                <p>Campinas - SP</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>
